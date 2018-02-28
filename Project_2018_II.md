@@ -27,7 +27,8 @@ Once the fluid is obtained and the system stabilized, the production of the mole
 At the end of the production, all the data obtained is used to perform analysis of the results.
 
 ## The code
-The main program needs the following modules:
+The main program has been separated in diffent modules that contains all the subroutines necessary to run each part of the simulation.
+The written modules are:
 * **mtmod**: Includes a random number generator. The generation of random numbers is needed for the Andersen thermostat and for generating random initial velocities.
 * **normaldist**: It creats an standard normal distribution with mean of 0 and standard deviation of 1.
 * **pbcmod**: Contains the subroutines that are necessary to implement the periodic boundary conditions of the system.
@@ -43,3 +44,5 @@ The main program needs the following modules:
 * **repairmod**: used in the Lennard-Jones function to correct the values of the calculated potential energies.
 * **statisticalsmod**: Calculates the standard deviation of the velocities.
 * **stdmod**: Calculates the standard deviation.
+
+When the program is initialized, a clock is called. The purpouse of it is to know the time it takes to run the whole simulation (initialization + equilibration + production).
