@@ -5,8 +5,25 @@ In this simulation, two integrator algorithms can be choose, Euler or Velocity V
 
 ## How does it work?
 The program needs the following inputs:
+1. M: number of particles in a row. It is necessary to construct a box.
+2. Density
+3. Cutoff Ratio: for values higher than 0.5, a failure appears. Therefore, the given cutoff values must be lower or equal to 0.5.
+4. Time Delta: diferential of time of the simulation. Necessary for the integrators.
+5. Seed: used in the generation of random numbers.
+6. Sigma: statistical parameter used to generate normal distributions.
+7. Temp: temperature of the thermal bath.
+8. Nsteps: number of steps of the simulation.
+9. NStabilize: number of steps to stabilize the temperature of the system before running the simulations.
+10. Sigma(LJ), E(LJ): the sigma and epsilon Lennard-Jones parameters.
+11. M(LJ)
+12. Andersen Prob: fixed probability used in the Andersen thermostat.
+13. [Eul] or [Vel]: selection of the integrator. [Eul] is for the Euler algorithm and [Vel] is for the Velocity-Verlet algorithm.
+14. dr size (g(r)): thickness of the areas studied to create the radial distribution function.
 
-The initial geometry is heated until it becames a gas or a liquid. Then, the temperature is stabilized to the one indicated in the parameter
+### Running the simulation
+First of all, an initial state is created which consists in: a geometry, random initial velocities, a first matrix of forces. 
+The initial geometry, a crystalline structure, is heated until it becames a gas or a liquid. Then, the temperature is stabilized to the one indicated in the parameters file.
+Once the fluid is obtained and the system stabilized, the production of the molecular dynamic is runed. In each step, new positions and velocities will be calculated using the choosen integrator, and new forces using the Lennard-Jones potential.
 
 ## The code
 The main program needs the following modules:
