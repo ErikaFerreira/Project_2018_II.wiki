@@ -4,7 +4,9 @@ The code presented in this repository performs a molecular dynamics simulation.
 In this simulation, two integrator algorithms can be choose, Euler or Velocity Verlet and the temperature is controlled using the Andersen thermostat. There is no pressure coupling. 
 
 ## How does it work?
-[Esquema de como lo hace]
+The program needs the following inputs:
+
+The initial geometry is heated until it becames a gas or a liquid. Then, the temperature is stabilized to the one indicated in the parameter
 
 ## The code
 The main program needs the following modules:
