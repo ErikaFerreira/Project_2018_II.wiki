@@ -1,4 +1,4 @@
-# Project_2018_II
+## Introduction
 
 The code presented in this repository performs a molecular dynamics simulation.
 In this simulation, two integrator algorithms can be choose, Euler or Velocity Verlet and the temperature is controlled using the Andersen thermostat. There is no pressure coupling. 
@@ -40,6 +40,6 @@ The main program needs the following modules:
 * **geommod**: Generates a cubic simple crystalline structure as an initial geometry. This structure will be melted as to have a fluid.
 * **initial_velocitymod**: Generates random but normally distributed velocities, around the value of sigma.
 * **momentumod**:
-* **repairmod**: used in the Lennard-Jones function. 
+* **repairmod**: used in the Lennard-Jones function to correct the values of the calculated potential energies.
 * **statisticalsmod**:
 * **stmod**:
