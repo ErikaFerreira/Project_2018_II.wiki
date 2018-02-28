@@ -23,12 +23,13 @@ The program needs the following inputs:
 ### Running the simulation
 First of all, an initial state is created which consists in: a geometry, random initial velocities, a first matrix of forces. 
 The initial geometry, a crystalline structure, is heated until it becames a gas or a liquid. Then, the temperature is stabilized to the one indicated in the parameters file.
-Once the fluid is obtained and the system stabilized, the production of the molecular dynamic is runed. In each step, new positions and velocities will be calculated using the choosen integrator, and new forces using the Lennard-Jones potential.
+Once the fluid is obtained and the system stabilized, the production of the molecular dynamic is runed. In each step, new positions and velocities will be calculated using the choosen integrator, and new forces using the Lennard-Jones potential. Also, in each step the radial distribution function is calculated.
+At the end of the production, all the data obtained is used to perform analysis of the results.
 
 ## The code
 The main program needs the following modules:
 * **mtmod**: Includes a random number generator. The generation of random numbers is needed for the Andersen thermostat and for generating random initial velocities.
-* **normaldist**:
+* **normaldist**: It creats an standard normal distribution with mean of 0 and standard deviation of 1.
 * **pbcmod**: Contains the subroutines that are necessary to implement the periodic boundary conditions of the system.
 * **rdfmod**: Calculates the radial distribution function.
 * **LJ_forcemod**: Generates the matrix containing the forces that act in every atom and the potential energy.
@@ -39,6 +40,6 @@ The main program needs the following modules:
 * **geommod**: Generates a cubic simple crystalline structure as an initial geometry. This structure will be melted as to have a fluid.
 * **initial_velocitymod**: Generates random but normally distributed velocities, around the value of sigma.
 * **momentumod**:
-* **repairmod**:
+* **repairmod**: used in the Lennard-Jones function. 
 * **statisticalsmod**:
 * **stmod**:
