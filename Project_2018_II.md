@@ -41,5 +41,5 @@ The main program needs the following modules:
 * **initial_velocitymod**: Generates random but normally distributed velocities, around the value of sigma.
 * **momentumod**:
 * **repairmod**: used in the Lennard-Jones function to correct the values of the calculated potential energies.
-* **statisticalsmod**:
-* **stmod**:
+* **statisticalsmod**: Calculates the standard deviation of the velocities.
+* **stdmod**: Calculates the standard deviation.
